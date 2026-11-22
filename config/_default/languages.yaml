@@ -47,3 +47,6 @@ en:
       - name: Join Us
         url: /en/opportunities/
         weight: 17
+      - name: Loop
+        url: https://47.254.67.242/home
+        weight: 18

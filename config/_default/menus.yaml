@@ -42,3 +42,6 @@ main:
   - name: 加入我们
     url: /opportunities/
     weight: 17
+  - name: Loop
+    url: https://47.254.67.242/home
+    weight: 18
