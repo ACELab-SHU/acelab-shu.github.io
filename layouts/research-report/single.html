@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ $isZH := eq site.Language.Lang "zh" }}
+<article class="ace-report">
+  <header class="ace-container ace-report__head">
+    <p class="ace-report__crumb"><a href="{{ "#researches" | relLangURL }}">{{ if $isZH }}研究方向{{ else }}Research{{ end }}</a></p>
+    <h1>{{ .Title }}</h1>
+    <p class="ace-report__sub">{{ .Params.subtitle }}</p>
+  </header>
+  <div class="ace-container ace-report__content">{{ .Content }}</div>
+  {{ with .Params.next }}
+    <p class="ace-container ace-report__next"><a class="ace-more" href="{{ .url }}">{{ .text }}</a></p>
+  {{ end }}
+</article>
+{{ end }}

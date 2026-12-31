@@ -33,7 +33,6 @@ sections:
               position: center
               size: cover
     design:
-      slide_height: "calc(100vh - 120px)"
       auto_play: true
       interval_ms: 4000
       css_class: ""
@@ -41,8 +40,12 @@ sections:
       - block: lab-card
         id: lab-intro
         content:
-          title: "ACELab"
-          subtitle: "Advanced Communication and Computing Electronics Lab"
+          name: Advanced Communication and Computing Electronics Lab
+          buttons:
+            - text: Research
+              url: "#researches"
+            - text: Join Us
+              url: /opportunities/
           description: >
             ACELab focuses on wireless communication, intelligent computing,
             and integrated circuit systems, bridging fundamental research
@@ -58,17 +61,13 @@ sections:
       items:
         - title: "RISC-V Fusion Baseband"
           text: "NeuroBaseband / Venus — a fusion chip architecture for 6G AI-RAN. Dataflow-driven RISC-V replaces rigid hardware paths, delivering 33.4× FFT energy efficiency over general-purpose platforms, silicon-proven on a 40nm SoC."
-          image: "report-neurobaseband.png"
           link: "/reports/neurobaseband/en/"
 
         - title: "Ultra-Low-Power Sensing NPU"
           text: "Kuiloong / LPNPU edge semantic gating × KXP KV Extension Processor: at the edge, mW-level power decides whether to wake the main system; in the data center, Decode Attention moves next to the KV data, cutting cross-link traffic by roughly 3,000–4,000×."
-          image: "report-npu.png"
           link: "/reports/npu/en/"
 
     design:
-      columns: 2
-      fit_image: true
       css_class: "bg-gray-50 dark:bg-gray-900"
   # - block: portfolio-lite
   #   content:

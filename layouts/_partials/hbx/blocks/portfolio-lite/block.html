@@ -17,21 +17,7 @@
 {{ $buttons := $block.content.buttons | default (slice) }}
 {{ $tagKey  := $block.content.tag_param | default "tags" }}
 
-{{/* ------- 2. 灵活列数 (支持 1-6 列) ------- */}}
 {{ $columns := $block.design.columns | default 3 }}
-{{ $grid_classes := "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" }} 
-
-{{ if eq $columns 1 }}
-  {{ $grid_classes = "grid-cols-1" }}
-{{ else if eq $columns 2 }}
-  {{ $grid_classes = "grid-cols-1 sm:grid-cols-2" }}
-{{ else if eq $columns 4 }}
-  {{ $grid_classes = "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" }}
-{{ else if eq $columns 5 }}
-  {{ $grid_classes = "grid-cols-1 sm:grid-cols-2 lg:grid-cols-5" }}
-{{ else if eq $columns 6 }}
-  {{ $grid_classes = "grid-cols-1 sm:grid-cols-3 lg:grid-cols-6" }}
-{{ end }}
 
 {{/* ------- 3. 数据查询 ------- */}}
 {{ $query := site.RegularPages }}
@@ -89,52 +75,19 @@
     "show_summary" $show_summary
 }}
 
-<section class="py-16 md:py-20" data-collection-filter>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="ace-section" data-collection-filter>
+  <div class="ace-container">
 
-    {{/* Header */}}
-    <div class="flex flex-col items-center text-center mb-12">
-      {{ with $block.content.title }}
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white tracking-tight uppercase">
-          {{ . | $page.RenderString }}
-        </h2>
-        <div class="h-1 w-16 bg-primary-700 mx-auto mt-4 rounded-full"></div>
-      {{ end }}
-
-      {{ with $block.content.text }}
-        <div class="mt-4 text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          {{ . | $page.RenderString }}
-        </div>
-      {{ end }}
-    </div>
+    {{ partial "ace/section-header.html" (dict "title" ($block.content.title | $page.RenderString) "text" $block.content.text "level" (cond $page.IsHome "h2" "h1")) }}
 
     {{/* Filter Buttons */}}
     {{ if gt (len $buttons) 0 }}
-      <div class="flex flex-wrap justify-center gap-3 mb-12">
+      <div class="ace-tabs">
         {{ range $i, $btn := $buttons }}
           {{ $name   := $btn.name   | default "All" }}
           {{ $filter := $btn.filter | default "*" }}
           <button
             type="button"
-            class="px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all duration-200 transform hover:-translate-y-0.5 border
-                   
-                   /* --- 默认状态 --- */
-                   bg-white border-gray-200 text-gray-600 
-                   dark:bg-slate-800 dark:border-slate-700 dark:text-gray-300
-                   
-                   /* --- Hover --- */
-                   hover:border-primary-500 hover:text-primary-600
-                   dark:hover:border-primary-400 dark:hover:text-primary-400
-
-                   /* --- 激活状态 (Active) --- */
-                   data-[active=true]:bg-primary-600 
-                   data-[active=true]:border-primary-600 
-                   data-[active=true]:text-white 
-                   data-[active=true]:shadow-md
-                   
-                   dark:data-[active=true]:bg-primary-600 
-                   dark:data-[active=true]:border-primary-600 
-                   dark:data-[active=true]:text-white"
             data-filter="{{ $filter }}"
             data-active="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
           >
@@ -144,19 +97,7 @@
       </div>
     {{ end }}
 
-{{/* Content Grid */}}
-    {{ $count := len $query }}
-    {{/* 判断：如果实际卡片数量少于配置的列数，且大于0，则启用居中模式 */}}
-    {{ $use_centering := and (lt $count $columns) (gt $count 0) }}
-
-    {{/* 根据模式选择容器的 Class */}}
-    {{ $container_class := printf "grid gap-8 %s" $grid_classes }}
-    {{ if $use_centering }}
-      {{/* 居中模式：使用 Flexbox + 居中 + 换行 */}}
-      {{ $container_class = "flex flex-wrap justify-center gap-8" }}
-    {{ end }}
-
-    <div class="{{ $container_class }}">
+    <div class="ace-cards">
       {{ range $index, $item := $query }}
 
         {{/* Tags Logic */}}
@@ -176,34 +117,10 @@
         {{ end }}
         {{ $tagsStr := delimit $tags "," }}
 
-        {{/* --- 居中模式下的卡片宽度计算 --- */}}
-        {{/* Grid模式下宽度由父级 grid-cols 控制，Flex模式下需要手动指定宽度以保持一致 */}}
-        {{ $item_width_class := "" }}
-        {{ if $use_centering }}
-           {{/* 基础宽度 (手机) */}}
-           {{ $item_width_class = "w-full" }}
-           
-           {{/* 平板 (2列) */}}
-           {{ if ge $columns 2 }}
-             {{/* calc(50% - 1rem) 是为了减去 gap-8 (2rem) 的一半，确保一行能放俩 */}}
-             {{ $item_width_class = printf "%s sm:w-[calc(50%%-1rem)]" $item_width_class }}
-           {{ end }}
-
-           {{/* 桌面 (3列及以上) */}}
-           {{ if ge $columns 3 }}
-             {{ $item_width_class = printf "%s lg:w-[calc(33.333%%-1.35rem)]" $item_width_class }}
-           {{ end }}
-           
-           {{/* 如果是4列 */}}
-           {{ if ge $columns 4 }}
-             {{ $item_width_class = printf "%s lg:w-[calc(25%%-1.5rem)]" $item_width_class }}
-           {{ end }}
-        {{ end }}
-
         {{/* Item Wrapper */}}
         <div data-collection-item 
              data-tags="{{ $tagsStr }}" 
-             class="transition-all duration-500 ease-in-out {{ $item_width_class }}">
+             class="transition-opacity duration-300">
              
           {{ partial "functions/render_view" (dict
               "page"  $block

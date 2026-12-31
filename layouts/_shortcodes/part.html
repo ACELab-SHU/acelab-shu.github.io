@@ -1,0 +1,12 @@
+<section class="ace-part">
+<p class="ace-part__label">{{ .Get "label" }}</p>
+<div class="ace-part__body">
+
+## {{ .Get "title" }}
+
+{{ with .Get "lead" }}<p class="ace-lead">{{ . }}</p>{{ end }}
+
+{{ .Inner }}
+
+</div>
+</section>

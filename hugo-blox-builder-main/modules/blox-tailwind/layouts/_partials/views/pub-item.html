@@ -2,7 +2,7 @@
 {{ $target_author := .target_author }} 
 {{ $has_attachments := partial "functions/has_attachments" $item }}
 
-<div class="pub-list-item view-pub-item mb-4 pl-2" style="font-family: sans-serif;">
+<div class="pub-list-item view-pub-item">
   
 
   {{ $venue_raw := $item.Params.publication }}
@@ -31,12 +31,12 @@
   {{ end }}
 
   {{ if $display_text }}
-    <span class="font-bold italic text-black dark:text-white mr-1">
+    <span class="pub-venue">
       [{{ $display_text | markdownify | plainify }}]
     </span>
   {{ end }}
 
-  <span class="article-metadata li-cite-author text-gray-700 dark:text-gray-300">
+  <span class="article-metadata li-cite-author">
     {{ if $target_author }}
       {{ range $index, $element := $item.Params.authors }}
         {{- if gt $index 0 }}, {{ end -}}
@@ -52,11 +52,11 @@
     {{ end }}
   </span>
 
-  <a href="{{ $item.RelPermalink }}" class="font-bold text-black dark:text-white hover:text-primary-700 transition-colors">
+  <a href="{{ $item.RelPermalink }}" class="pub-title">
     "{{ $item.Title }}"
   </a>,
 
-  <span class="text-gray-600 dark:text-gray-400 italic">
+  <span>
     {{ if $item.Params.publication }}
       in {{ $item.Params.publication | markdownify }},
     {{ end }}
@@ -71,7 +71,7 @@
 
   {{ if $item.Params.tags }}
     {{ range $item.Params.tags }}
-      <span class="inline-block ml-2 px-2 py-0.5 rounded text-xs font-semibold text-white bg-[#6b5b42] align-middle transform -translate-y-0.5">
+      <span class="pub-tag">
         {{ . }}
       </span>
     {{ end }}

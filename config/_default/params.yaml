@@ -7,7 +7,7 @@
 appearance:
   mode: system
   pack: "default"
-  color: blue
+  color: acelab
 
 # SEO
 marketing:
@@ -33,13 +33,15 @@ header:
   navbar:
     enable: true
     block: "navbar"
-    align: "center"
+    align: "left"
     fixed_to_top: true
     show_search: true
     show_theme_chooser: true
     logo:
       text: ""
-      filename: "acelab.svg"
+      filename: ""
+      light: "/header-logo.svg"
+      dark: "/header-logo-dark.svg"
 
 # Site footer
 footer:

@@ -33,66 +33,36 @@
 {{/* 按日期降序排列 */}}
 {{ $query = sort $query "Date" "desc" }}
 
-<section id="pub-collection" class="w-full max-w-[1200px] mx-auto px-4 py-8" data-sort-order="{{ $sortOrder }}">
+<section id="pub-collection" class="ace-container ace-section ace-pubs" data-sort-order="{{ $sortOrder }}">
   
-  <div class="text-center mb-8">
-    <h1 class="text-3xl font-bold uppercase tracking-widest text-black dark:text-white">
-      {{ $block.content.title | default "PUBLICATIONS" }}
-    </h1>
-    <div class="h-1 w-16 bg-primary-700 mx-auto mt-2"></div>
-  </div>
+  {{ partial "ace/section-header.html" (dict "title" ($block.content.title | default "PUBLICATIONS") "level" (cond $page.IsHome "h2" "h1")) }}
 
   {{ if $showToolbar }}
-  <div id="filter-toolbar" class="bg-[#00509e] dark:bg-slate-800 p-4 rounded-sm shadow-md mb-8 text-sm transition-colors duration-200">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-      
-      <div class="md:col-span-4 flex flex-col">
-        <label class="text-white dark:text-gray-200 font-semibold mb-1 ml-1">{{ $labelSearch }}</label>
-        <input type="text" id="pub-search-input" placeholder="{{ $labelKeywords }}" 
-               class="w-full px-3 py-2 rounded border-none focus:ring-2 focus:ring-blue-300 
-                      bg-white text-black placeholder-gray-500
-                      dark:bg-slate-700 dark:text-white dark:placeholder-gray-400 dark:focus:ring-primary-500">
-      </div>
-
-      <div class="md:col-span-2 flex flex-col">
-        <label class="text-white dark:text-gray-200 font-semibold mb-1 ml-1">{{ $labelYear }}</label>
-        <select id="pub-filter-year" class="w-full px-3 py-2 rounded border-none cursor-pointer
-                      bg-white text-black
-                      dark:bg-slate-700 dark:text-white">
-          <option value="all">{{ $labelAllYear }}</option>
-          {{ range ($query.GroupByDate "2006") }}
-            <option value="{{ .Key }}">{{ .Key }}</option>
-          {{ end }}
-        </select>
-      </div>
-
-      <div class="md:col-span-2 flex flex-col">
-        <label class="text-white dark:text-gray-200 font-semibold mb-1 ml-1">{{ $labelType }}</label>
-        <select id="pub-filter-type" class="w-full px-3 py-2 rounded border-none cursor-pointer
-                      bg-white text-black
-                      dark:bg-slate-700 dark:text-white">
-          <option value="all">{{ $labelAllType }}</option>
-          <option value="1">{{ $labelConference }}</option> 
-          <option value="2">{{ $labelJournal }}</option>   
-          <option value="3">{{ if $isZH }}预印本 / 其他{{ else }}Preprint / Other{{ end }}</option>
-        </select>
-      </div>
-      
-      <div class="md:col-span-2">
-        <button onclick="filterPublications()" class="w-full font-bold py-2 rounded transition shadow
-                       bg-white text-[#00509e] hover:bg-gray-100
-                       dark:bg-primary-600 dark:text-white dark:hover:bg-primary-500">
-          {{ $labelFilter }}
-        </button>
-      </div>
-
-      <div class="md:col-span-2">
-        <button onclick="resetFilters()" class="w-full bg-transparent border border-white text-white font-bold py-2 rounded 
-                       hover:bg-white/10 dark:hover:bg-white/5 transition">
-          {{ $labelReset }}
-        </button>
-      </div>
+  <div id="filter-toolbar" class="ace-filter">
+    <div>
+      <label for="pub-search-input">{{ $labelSearch }}</label>
+      <input type="text" id="pub-search-input" placeholder="{{ $labelKeywords }}">
     </div>
+    <div>
+      <label for="pub-filter-year">{{ $labelYear }}</label>
+      <select id="pub-filter-year">
+        <option value="all">{{ $labelAllYear }}</option>
+        {{ range ($query.GroupByDate "2006") }}
+          <option value="{{ .Key }}">{{ .Key }}</option>
+        {{ end }}
+      </select>
+    </div>
+    <div>
+      <label for="pub-filter-type">{{ $labelType }}</label>
+      <select id="pub-filter-type">
+        <option value="all">{{ $labelAllType }}</option>
+        <option value="1">{{ $labelConference }}</option>
+        <option value="2">{{ $labelJournal }}</option>
+        <option value="3">{{ if $isZH }}预印本 / 其他{{ else }}Preprint / Other{{ end }}</option>
+      </select>
+    </div>
+    <button type="button" class="ace-btn" onclick="filterPublications()">{{ $labelFilter }}</button>
+    <button type="button" class="ace-btn ace-btn--quiet" onclick="resetFilters()">{{ $labelReset }}</button>
   </div>
   {{ end }}
 
@@ -104,16 +74,16 @@
       {{ range $query.GroupByDate "2006" }}
         {{ $thisYear := .Key }}
         
-        <div class="js-group-main mb-8" data-group-type="year" data-value="{{ $thisYear }}">
+        <div class="js-group-main" data-group-type="year" data-value="{{ $thisYear }}">
           
-          <h2 class="text-2xl font-normal text-black dark:text-white border-b border-gray-300 dark:border-gray-700 mb-4 pb-1">
+          <h2>
             {{ $thisYear }}
           </h2>
 
           {{ $confs := where .Pages "Params.publication_types" "intersect" (slice "1" "paper-conference") }}
           {{ if len $confs }}
-          <div class="js-group-sub mb-6" data-group-type="type" data-value="1">
-            <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-3">{{ $labelConference }}</h3>
+          <div class="js-group-sub" data-group-type="type" data-value="1">
+            <h3>{{ $labelConference }}</h3>
             {{/* 关键修改：传递 target_author 参数 */}}
             {{ range $confs }}{{ partial "views/pub-item" (dict "item" . "target_author" $filterAuthor) }}{{ end }}
           </div>
@@ -121,24 +91,24 @@
 
           {{ $journals := where .Pages "Params.publication_types" "intersect" (slice "2" "article-journal") }}
           {{ if len $journals }}
-          <div class="js-group-sub mb-6" data-group-type="type" data-value="2">
-            <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-3">{{ $labelJournal }}</h3>
+          <div class="js-group-sub" data-group-type="type" data-value="2">
+            <h3>{{ $labelJournal }}</h3>
             {{ range $journals }}{{ partial "views/pub-item" (dict "item" . "target_author" $filterAuthor) }}{{ end }}
           </div>
           {{ end }}
 
           {{ $preprints := where .Pages "Params.publication_types" "intersect" (slice "3" "article-preprint") }}
           {{ if len $preprints }}
-          <div class="js-group-sub mb-6" data-group-type="type" data-value="3">
-            <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-3">{{ $labelPreprint }}</h3>
+          <div class="js-group-sub" data-group-type="type" data-value="3">
+            <h3>{{ $labelPreprint }}</h3>
             {{ range $preprints }}{{ partial "views/pub-item" (dict "item" . "target_author" $filterAuthor) }}{{ end }}
           </div>
           {{ end }}
 
           {{ $others := where .Pages "Params.publication_types" "intersect" (slice "0" "4" "5" "6" "report" "thesis" "book" "chapter" "book-section" "manuscript" "speech" "patent") }}
           {{ if len $others }}
-          <div class="js-group-sub mb-6" data-group-type="type" data-value="3">
-            <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-3">{{ $labelOther }}</h3>
+          <div class="js-group-sub" data-group-type="type" data-value="3">
+            <h3>{{ $labelOther }}</h3>
             {{ range $others }}{{ partial "views/pub-item" (dict "item" . "target_author" $filterAuthor) }}{{ end }}
           </div>
           {{ end }}
@@ -152,13 +122,11 @@
       {{/* --- Block 1: Conference Papers --- */}}
       {{ $allConfs := where $query "Params.publication_types" "intersect" (slice "1" "paper-conference") }}
       {{ if len $allConfs }}
-        <div class="js-group-main mb-10" data-group-type="type" data-value="1">
-          <div class="flex items-center mb-6">
-             <h2 class="text-2xl font-bold uppercase text-primary-700 dark:text-primary-400 border-l-4 border-primary-700 dark:border-primary-400 pl-3">{{ $labelConference }}</h2>
-          </div>
+        <div class="js-group-main" data-group-type="type" data-value="1">
+          <h2>{{ $labelConference }}</h2>
           {{ range $allConfs.GroupByDate "2006" }}
-          <div class="js-group-sub mb-6 ml-4" data-group-type="year" data-value="{{ .Key }}">
-             <h3 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2 border-b border-gray-200 dark:border-gray-700 pb-1">{{ .Key }}</h3>
+          <div class="js-group-sub" data-group-type="year" data-value="{{ .Key }}">
+             <h3>{{ .Key }}</h3>
              {{ range .Pages }}{{ partial "views/pub-item" (dict "item" . "target_author" $filterAuthor) }}{{ end }}
           </div>
           {{ end }}
@@ -168,13 +136,11 @@
       {{/* --- Block 2: Journal Articles --- */}}
       {{ $allJournals := where $query "Params.publication_types" "intersect" (slice "2" "article-journal") }}
       {{ if len $allJournals }}
-        <div class="js-group-main mb-10" data-group-type="type" data-value="2">
-          <div class="flex items-center mb-6">
-             <h2 class="text-2xl font-bold uppercase text-primary-700 dark:text-primary-400 border-l-4 border-primary-700 dark:border-primary-400 pl-3">{{ $labelJournal }}</h2>
-          </div>
+        <div class="js-group-main" data-group-type="type" data-value="2">
+          <h2>{{ $labelJournal }}</h2>
           {{ range $allJournals.GroupByDate "2006" }}
-          <div class="js-group-sub mb-6 ml-4" data-group-type="year" data-value="{{ .Key }}">
-             <h3 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2 border-b border-gray-200 dark:border-gray-700 pb-1">{{ .Key }}</h3>
+          <div class="js-group-sub" data-group-type="year" data-value="{{ .Key }}">
+             <h3>{{ .Key }}</h3>
              {{ range .Pages }}{{ partial "views/pub-item" (dict "item" . "target_author" $filterAuthor) }}{{ end }}
           </div>
           {{ end }}
@@ -184,13 +150,11 @@
       {{/* --- Block 3: Preprints --- */}}
       {{ $allPreprints := where $query "Params.publication_types" "intersect" (slice "3" "article-preprint") }}
       {{ if len $allPreprints }}
-        <div class="js-group-main mb-10" data-group-type="type" data-value="3">
-          <div class="flex items-center mb-6">
-             <h2 class="text-2xl font-bold uppercase text-primary-700 dark:text-primary-400 border-l-4 border-primary-700 dark:border-primary-400 pl-3">{{ $labelPreprint }}</h2>
-          </div>
+        <div class="js-group-main" data-group-type="type" data-value="3">
+          <h2>{{ $labelPreprint }}</h2>
           {{ range $allPreprints.GroupByDate "2006" }}
-          <div class="js-group-sub mb-6 ml-4" data-group-type="year" data-value="{{ .Key }}">
-             <h3 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2 border-b border-gray-200 dark:border-gray-700 pb-1">{{ .Key }}</h3>
+          <div class="js-group-sub" data-group-type="year" data-value="{{ .Key }}">
+             <h3>{{ .Key }}</h3>
              {{ range .Pages }}{{ partial "views/pub-item" (dict "item" . "target_author" $filterAuthor) }}{{ end }}
           </div>
           {{ end }}
@@ -200,13 +164,11 @@
       {{/* --- Block 4: Others --- */}}
       {{ $allOthers := where $query "Params.publication_types" "intersect" (slice "0" "4" "5" "6" "report" "thesis" "book" "chapter" "book-section" "manuscript" "speech" "patent") }}
       {{ if len $allOthers }}
-        <div class="js-group-main mb-10" data-group-type="type" data-value="3">
-           <div class="flex items-center mb-6">
-             <h2 class="text-2xl font-bold uppercase text-primary-700 dark:text-primary-400 border-l-4 border-primary-700 dark:border-primary-400 pl-3">{{ $labelOther }}</h2>
-          </div>
+        <div class="js-group-main" data-group-type="type" data-value="3">
+           <h2>{{ $labelOther }}</h2>
           {{ range $allOthers.GroupByDate "2006" }}
-          <div class="js-group-sub mb-6 ml-4" data-group-type="year" data-value="{{ .Key }}">
-             <h3 class="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2 border-b border-gray-200 dark:border-gray-700 pb-1">{{ .Key }}</h3>
+          <div class="js-group-sub" data-group-type="year" data-value="{{ .Key }}">
+             <h3>{{ .Key }}</h3>
              {{ range .Pages }}{{ partial "views/pub-item" (dict "item" . "target_author" $filterAuthor) }}{{ end }}
           </div>
           {{ end }}
@@ -246,7 +208,7 @@ function filterPublications() {
       items.forEach(item => {
         const textMatch = item.innerText.toLowerCase().includes(searchText);
         if (textMatch) {
-          item.style.display = 'block';
+          item.style.display = '';
           hasVisibleItem = true;
         } else {
           item.style.display = 'none';
@@ -261,7 +223,7 @@ function filterPublications() {
       if (subType === 'type' && filterType !== 'all' && subValue !== filterType) subMatch = false;
 
       if (subMatch && hasVisibleItem) {
-        subGroup.style.display = 'block';
+        subGroup.style.display = '';
         hasVisibleSub = true;
       } else {
         subGroup.style.display = 'none';
@@ -276,7 +238,7 @@ function filterPublications() {
     if (mainType === 'type' && filterType !== 'all' && mainValue !== filterType) mainMatch = false;
 
     if (mainMatch && hasVisibleSub) {
-      mainGroup.style.display = 'block';
+      mainGroup.style.display = '';
       hasAnyVisible = true;
     } else {
       mainGroup.style.display = 'none';

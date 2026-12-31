@@ -16,9 +16,9 @@
 {{ $hasMeta := or $showDate $showReadTime $showReadMore }}
 {{ $index := .index }}
 
-<div class="group bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm rounded-2xl ring-1 ring-zinc-900/5 dark:ring-white/10 shadow-lg overflow-hidden transition-all duration-300 ease-out hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-2 focus-within:ring-2 focus-within:ring-blue-500/50" role="article" aria-labelledby="card-title-{{ $item.File.UniqueID }}">
+<div class="ace-card" role="article" aria-labelledby="card-title-{{ $item.File.UniqueID }}">
     <!-- Image Section -->
-    <div class="relative overflow-hidden aspect-[16/9] bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-800 dark:to-zinc-900">
+    <div class="ace-card__media">
       {{ with $item.Params.content_meta }}
         {{ if .trending }}
           <div class="absolute top-3 right-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/55 backdrop-blur-sm text-white shadow-sm">
@@ -42,7 +42,7 @@
               "formats" (slice "avif" "webp" "jpg")
           ) }}
           <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block">
-            <img class="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 {{ if $fill_image }}object-fill{{ else }}object-contain{{ end }}" 
+            <img class="w-full h-full {{ if $fill_image }}object-fill{{ else }}object-contain{{ end }}" 
                  srcset="{{ $responsive.srcset }}"
                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                  src="{{ $responsive.fallback.RelPermalink }}" 
@@ -56,7 +56,7 @@
           </a>
         {{ else }}
           <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="block">
-            <img class="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 {{ if $fill_image }}object-fill{{ else }}object-contain{{ end }}"
+            <img class="w-full h-full {{ if $fill_image }}object-fill{{ else }}object-contain{{ end }}"
                  src="{{ .RelPermalink }}"
                  width="{{ .Width }}"
                  height="{{ .Height }}"
@@ -79,12 +79,10 @@
         </a>
       {{end}}
       
-      <!-- Subtle overlay for better text contrast (allow clicks to pass through) -->
-      <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
     </div>
 
     <!-- Content Section -->
-    <div class="p-8 space-y-4">
+    <div class="ace-card__body">
       {{ with $item.Params.content_meta }}
         {{ if or .content_type .difficulty }}
         <div class="flex items-center gap-x-4">
@@ -112,8 +110,8 @@
       </div>
       {{ end }}
 
-      <h3 id="card-title-{{ $item.File.UniqueID }}" class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200 leading-tight">
-        <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="hover:underline">
+      <h3 id="card-title-{{ $item.File.UniqueID }}">
+        <a href="{{ $link }}" {{ $target | safeHTMLAttr }}>
           {{ $item.Title }}
           {{ if $item.Params.external_link }}
             {{ partial "functions/get_icon" (dict "name" "arrow-top-right-on-square" "attributes" "style=\"height: 1em;\" class=\"inline-flex h-4 w-4 ml-1 align-text-top\"") }}
@@ -121,7 +119,7 @@
         </a>
       </h3>
       
-      <p class="text-zinc-600 dark:text-zinc-400 text-base leading-relaxed line-clamp-3">
+      <p class="line-clamp-3">
         {{ ($item.Params.summary | default $item.Summary) | plainify | htmlUnescape | truncate 180 }}
       </p>
 
@@ -141,8 +139,8 @@
 
       <!-- Metadata section -->
       {{ if $hasMeta }}
-      <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800">
-        <div class="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-500 flex-wrap mb-3">
+      <div>
+        <div class="ace-card__meta">
           {{ if $item.Params.authors }}
           <div class="flex items-center gap-2 min-w-0">
             {{ $authorTerm := index ($item.GetTerms "authors") 0 }}
@@ -190,14 +188,7 @@
         
         <!-- Read More with arrow - properly separated -->
         {{ if $showReadMore }}
-        <div class="pt-2 border-t border-zinc-200/50 dark:border-zinc-700/50">
-          <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium text-sm transition-all duration-300 group/link">
-            <span>{{ i18n "read_more" | default "Read more" }}</span>
-            <svg class="w-4 h-4 transition-transform group-hover/link:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-            </svg>
-          </a>
-        </div>
+        <a href="{{ $link }}" {{ $target | safeHTMLAttr }} class="ace-more">{{ i18n "read_more" | default "Read more" }}</a>
         {{ end }}
       </div>
       {{ end }}

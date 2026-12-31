@@ -93,8 +93,9 @@
   {{ end }}
 
   {{/* Progressive Web App (PWA) Icon */}}
-  <link rel="icon" type="image/png" href="{{ (partial "functions/get_site_icon" 32).RelPermalink }}" />
-  <link rel="apple-touch-icon" type="image/png" href="{{ (partial "functions/get_site_icon" 180).RelPermalink }}" />
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" />
+  <link rel="alternate icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48" />
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" />
 
   <link rel="canonical" href="{{ .Permalink }}" />
 

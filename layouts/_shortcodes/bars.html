@@ -1,0 +1,22 @@
+{{- /* 每行：名称 | 说明 | 数值 | 显示文字 | 附注 | *（* 表示突出显示） */ -}}
+{{- $rows := slice -}}
+{{- $max := 0.0 -}}
+{{- range split (strings.TrimSpace .Inner) "\n" -}}
+  {{- $f := split . "|" -}}
+  {{- $value := float (strings.TrimSpace (index $f 2)) -}}
+  {{- $max = math.Max $max $value -}}
+  {{- $rows = $rows | append (dict "name" (index $f 0) "note" (index $f 1) "value" $value "label" (index $f 3) "extra" (index $f 4) "hero" (gt (len $f) 5)) -}}
+{{- end -}}
+<figure class="ace-figure">
+<table class="ace-bars">
+<caption>{{ .Get "title" }}<span>{{ .Get "unit" }}</span></caption>
+{{- range $rows }}
+<tr{{ if .hero }} class="is-hero"{{ end }}>
+<th scope="row">{{ strings.TrimSpace .name }}<span>{{ strings.TrimSpace .note }}</span></th>
+<td class="ace-bars__bar"><i style="width:{{ printf "%.2f%%" (mul (div .value $max) 100) | safeCSS }}"></i></td>
+<td class="ace-bars__value">{{ strings.TrimSpace .label }}{{ with strings.TrimSpace .extra }}<span>{{ . }}</span>{{ end }}</td>
+</tr>
+{{- end }}
+</table>
+{{ with .Get "source" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

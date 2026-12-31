@@ -1,3 +1,8 @@
+<div class="ace-footer-logo">
+  {{ with site.Params.header.navbar.logo.light }}<img class="ace-logo ace-logo-light" src="{{ . | relURL }}" width="110" height="22" alt="{{ site.Title }}" loading="lazy" />{{ end }}
+  {{ with site.Params.header.navbar.logo.dark }}<img class="ace-logo ace-logo-dark" src="{{ . | relURL }}" width="110" height="22" alt="{{ site.Title }}" loading="lazy" />{{ end }}
+</div>
+
 {{ $show_translations := site.Params.footer.show_translations | default true }}
 {{ if .IsTranslated | and $show_translations }}
 <div class="mx-auto flex gap-3 py-2 px-4">

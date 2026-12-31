@@ -1,0 +1,26 @@
+/* ACELab 配色 · 视觉识别手册第 10 页。蓝 #2455FF，深底上的蓝 #5B86FF，蓝底上的浅蓝 #8DADFF。 */
+:root {
+  --hb-primary-50-rgb: 238 243 255;
+  --hb-primary-100-rgb: 222 230 255;
+  --hb-primary-200-rgb: 187 202 255;
+  --hb-primary-300-rgb: 141 173 255;
+  --hb-primary-400-rgb: 91 134 255;
+  --hb-primary-500-rgb: 91 134 255;
+  --hb-primary-600-rgb: 36 85 255;
+  --hb-primary-700-rgb: 36 85 255;
+  --hb-primary-800-rgb: 27 65 204;
+  --hb-primary-900-rgb: 20 47 148;
+  --hb-primary-950-rgb: 10 16 36;
+
+  --hb-secondary-50-rgb: 244 246 251;
+  --hb-secondary-100-rgb: 234 238 247;
+  --hb-secondary-200-rgb: 214 221 236;
+  --hb-secondary-300-rgb: 186 196 218;
+  --hb-secondary-400-rgb: 174 186 214;
+  --hb-secondary-500-rgb: 102 114 143;
+  --hb-secondary-600-rgb: 74 88 120;
+  --hb-secondary-700-rgb: 51 63 92;
+  --hb-secondary-800-rgb: 20 28 54;
+  --hb-secondary-900-rgb: 10 16 36;
+  --hb-secondary-950-rgb: 8 13 30;
+}
