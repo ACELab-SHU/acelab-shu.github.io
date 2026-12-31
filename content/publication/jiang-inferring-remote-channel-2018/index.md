@@ -1,5 +1,5 @@
 ---
-title: 'Inferring Remote Channel State Information: Cramér-Rae Lower Bound and Deep
+title: 'Inferring Remote Channel State Information: Cramér-Rao Lower Bound and Deep
   Learning Implementation'
 authors:
 - Zhiyuan Jiang
