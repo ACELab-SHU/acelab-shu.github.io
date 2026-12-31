@@ -104,7 +104,8 @@
               {{- end }}
               {{- $url = .URL -}}
             {{- else -}}
-              {{- $url = .URL | relLangURL -}}
+              {{- /* 菜单里写的已是完整路径，不再加语言前缀：英文报告在 /reports/…/en/，不在 /en/ 下 */ -}}
+              {{- $url = .URL | relURL -}}
             {{- end -}}
 
             <li class="border-b border-black/5 dark:border-white/10 last:border-none">
