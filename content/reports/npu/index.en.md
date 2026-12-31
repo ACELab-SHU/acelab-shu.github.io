@@ -20,7 +20,7 @@ At the edge, Kuiloong decides at mW-class power whether the host system deserves
 
 Cut wasteful system wake-ups with low-power semantic gating; unlock long-context capacity and bandwidth with KV near-memory computing. The electricity bill of edge "always-on" and the HBM capacity wall in the data center are the same problem: moving data costs more than computing it. Move compute next to the data, and both ends escape the data-movement tax.
 
-<p class="ace-source">ACELab · Shenyi Technology, team deck · 2026-09</p>
+<p class="ace-source">ACELab · Deep Transcend, team deck · 2026-09</p>
 
 {{% /part %}}
 
