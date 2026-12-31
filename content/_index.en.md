@@ -40,7 +40,7 @@ sections:
       - block: lab-card
         id: lab-intro
         content:
-          name: AI Communication and Computing Electronics Lab
+          name: AI Communication and Computation Electronics Lab
           buttons:
             - text: Research
               url: "#researches"

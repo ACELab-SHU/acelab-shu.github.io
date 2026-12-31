@@ -40,7 +40,7 @@ sections:
         content:
           affiliation: 上海大学
           name: "智能通信与<wbr>计算芯片实验室"
-          name_en: AI Communication and Computing Electronics Lab
+          name_en: AI Communication and Computation Electronics Lab
           buttons:
             - text: 研究方向
               url: "#researches"

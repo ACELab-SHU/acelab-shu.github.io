@@ -17,7 +17,10 @@ en:
   title: ACELab
   weight: 2
   params:
-    description: AI Communication and Computing Electronics Lab
+    description: AI Communication and Computation Electronics Lab
+    marketing:
+      seo:
+        description: AI Communication and Computation Electronics Lab, Shanghai University
   menus:
     main:
       - name: Home
