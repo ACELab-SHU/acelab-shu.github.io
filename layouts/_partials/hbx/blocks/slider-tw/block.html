@@ -1,4 +1,4 @@
-{{/* 首页开头：先放嵌套区块（首屏和简介），再放照片轮播 */}}
+{{/* 首页首屏：合照轮播。照片交给嵌套区块（lab-card）排进首屏，这里只负责轮播脚本 */}}
 {{- $page := .wcPage -}}
 {{- $block := .wcBlock -}}
 {{- $slides := $block.content.slides | default slice -}}
@@ -6,38 +6,22 @@
 {{- $interval := $block.design.interval_ms | default 5000 -}}
 
 {{ range $block.blocks }}
-  {{ partial (printf "blocks/%s/%s" .block .block) (dict "wcPage" $page "wcBlock" .) }}
+  {{ partial (printf "blocks/%s/%s" .block .block) (dict "wcPage" $page "wcBlock" . "photos" $slides) }}
 {{ end }}
 
-{{ with $slides }}
+{{ if gt (len $slides) 1 }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-<div class="ace-container ace-photos">
-  <div class="swiper">
-    <div class="swiper-wrapper">
-      {{ range $i, $slide := . }}
-        {{ with resources.Get (printf "media/%s" $slide.background.image.filename) }}
-          {{ $photo := .Fit "2000x1400 webp q80" }}
-          <div class="swiper-slide">
-            <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ site.Title }}" loading="{{ cond (eq $i 0) "eager" "lazy" }}" />
-          </div>
-        {{ end }}
-      {{ end }}
-    </div>
-  </div>
-  {{ if gt (len .) 1 }}<div class="ace-photos__dots"></div>{{ end }}
-</div>
-
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    new Swiper('.ace-photos .swiper', {
+    new Swiper('.ace-hero__photos', {
       effect: 'fade',
       fadeEffect: { crossFade: true },
       loop: true,
+      lazyPreloadPrevNext: 1,
       autoplay: {{ $autoPlay }} && !still ? { delay: {{ $interval }}, disableOnInteraction: false } : false,
-      pagination: { el: '.ace-photos__dots', clickable: true },
+      pagination: { el: '.ace-hero__dots', clickable: true },
     });
   });
 </script>

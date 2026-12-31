@@ -9,7 +9,7 @@ zh:
   title: ACELab
   weight: 1
   params:
-    description: 上海大学先进通信与计算芯片实验室
+    description: 上海大学智能通信与计算芯片实验室
 
 en:
   languageCode: en-us
@@ -17,7 +17,7 @@ en:
   title: ACELab
   weight: 2
   params:
-    description: Advanced Communication and Computing Electronics Lab
+    description: AI Communication and Computing Electronics Lab
   menus:
     main:
       - name: Home

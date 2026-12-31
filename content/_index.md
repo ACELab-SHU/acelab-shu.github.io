@@ -13,12 +13,12 @@ sections:
         - background:
             image:
               filename: team1.jpg
-              position: center
+              position: center 30%
               size: cover
         - background:
             image:
               filename: team2.jpg
-              position: center
+              position: center 40%
               size: cover
         - background:
             image:
@@ -39,8 +39,8 @@ sections:
         id: lab-intro
         content:
           affiliation: 上海大学
-          name: "先进通信与<br>计算芯片实验室"
-          name_en: Advanced Communication and Computing Electronics Lab
+          name: "智能通信与<wbr>计算芯片实验室"
+          name_en: AI Communication and Computing Electronics Lab
           buttons:
             - text: 研究方向
               url: "#researches"

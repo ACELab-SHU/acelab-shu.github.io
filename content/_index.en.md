@@ -15,12 +15,12 @@ sections:
         - background:
             image:
               filename: team1.jpg      # 放在 assets/media/hero1.jpg
-              position: center
+              position: center 30%
               size: cover
         - background:
             image:
               filename: team2.jpg      # 放在 assets/media/hero1.jpg
-              position: center
+              position: center 40%
               size: cover
         - background:
             image:
@@ -40,7 +40,7 @@ sections:
       - block: lab-card
         id: lab-intro
         content:
-          name: Advanced Communication and Computing Electronics Lab
+          name: AI Communication and Computing Electronics Lab
           buttons:
             - text: Research
               url: "#researches"
