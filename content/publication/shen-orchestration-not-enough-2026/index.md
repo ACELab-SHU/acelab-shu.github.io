@@ -6,14 +6,11 @@ authors:
 - Shan Cao
 - Zhiyuan Jiang
 - Sheng Zhou
-date: '2026-12-23'
+date: '2027-02-24'
 publishDate: '2026-12-31T00:00:00Z'
 publication_types:
-- article-preprint
-publication: '*arXiv preprint arXiv:2612.38697*'
-hugoblox:
-  ids:
-    doi: 10.48550/arXiv.2612.38697
+- paper-conference
+publication: '*The 28th International Workshop on Mobile Computing Systems and Applications (HotMobile 2027)*'
 links:
 - name: arXiv
   url: https://arxiv.org/abs/2612.38697
