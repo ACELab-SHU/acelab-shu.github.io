@@ -4,7 +4,7 @@ title: An Information-Centric in-Network Caching Scheme for 5G-enabled Internet 
 authors:
 - Cong Wang
 - Chen Chen
-- QingQi Pei
+- Qingqi Pei
 - Zhiyuan Jiang
 - Shugong Xu
 date: '2021-01-01'
