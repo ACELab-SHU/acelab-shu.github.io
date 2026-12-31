@@ -7,6 +7,7 @@ authors:
 - Zhiyuan Jiang
 - Sheng Zhou
 date: '2027-02-24'
+lastmod: '2026-12-31'
 publishDate: '2026-12-31T00:00:00Z'
 publication_types:
 - paper-conference
